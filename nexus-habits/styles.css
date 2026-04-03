@@ -1,0 +1,378 @@
+/* ============================
+   Nexus Habits — Component Styles
+   ============================ */
+
+/* --- Modal Base --- */
+.nexus-habits-modal {
+	padding: 16px;
+	max-width: 480px;
+}
+
+.nexus-habits-modal h3 {
+	margin: 0 0 12px 0;
+}
+
+/* --- Field Rows --- */
+.nexus-field-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+	min-height: 44px;
+}
+
+.nexus-field-label {
+	min-width: 80px;
+	font-weight: 600;
+	font-size: 0.9em;
+	color: var(--text-muted);
+}
+
+.nexus-field-right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+}
+
+/* --- Source Picker --- */
+.nexus-source-display {
+	flex: 1;
+	color: var(--text-normal);
+}
+
+.nexus-pick-source-btn,
+.nexus-continue-source {
+	min-height: 44px;
+	min-width: 44px;
+	padding: 8px 16px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 0.9em;
+}
+
+.nexus-continue-source {
+	width: 100%;
+	margin-bottom: 16px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	font-weight: 600;
+}
+
+.nexus-continue-source:hover {
+	opacity: 0.9;
+}
+
+/* --- Timer Widget --- */
+.nexus-timer-widget {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex: 1;
+}
+
+.nexus-timer-ring {
+	width: 64px;
+	height: 64px;
+	flex-shrink: 0;
+}
+
+.nexus-timer-svg {
+	width: 100%;
+	height: 100%;
+}
+
+.nexus-timer-ring-bg {
+	fill: none;
+	stroke: var(--background-modifier-border);
+	stroke-width: 4;
+}
+
+.nexus-timer-ring-progress {
+	fill: none;
+	stroke: var(--interactive-accent);
+	stroke-width: 4;
+	stroke-dasharray: 327;
+	stroke-dashoffset: 327;
+	stroke-linecap: round;
+	transform: rotate(-90deg);
+	transform-origin: center;
+	transition: stroke-dashoffset 0.2s ease;
+}
+
+.nexus-timer-ring-glow {
+	fill: none;
+	stroke: var(--interactive-accent);
+	stroke-width: 6;
+	opacity: 0;
+	filter: blur(4px);
+}
+
+/* Pulsing animation while running */
+.nexus-timer-running .nexus-timer-ring-glow {
+	animation: nexus-pulse 2s ease-in-out infinite;
+}
+
+.nexus-timer-running .nexus-timer-ring-progress {
+	stroke-dashoffset: 0;
+	transition: stroke-dashoffset 60s linear;
+}
+
+/* Stopped state — green ring */
+.nexus-timer-stopped .nexus-timer-ring-progress {
+	stroke: var(--color-green, #4caf50);
+	stroke-dashoffset: 0;
+}
+
+.nexus-timer-stopped .nexus-timer-ring-glow {
+	opacity: 0;
+	animation: none;
+}
+
+@keyframes nexus-pulse {
+	0%, 100% {
+		opacity: 0.15;
+		stroke-width: 6;
+	}
+	50% {
+		opacity: 0.45;
+		stroke-width: 10;
+	}
+}
+
+.nexus-timer-display {
+	font-size: 1.8em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	font-family: var(--font-monospace);
+	min-width: 80px;
+	text-align: center;
+}
+
+.nexus-timer-button {
+	min-height: 44px;
+	min-width: 72px;
+	padding: 8px 20px;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 0.95em;
+	cursor: pointer;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	transition: opacity 0.15s;
+}
+
+.nexus-timer-button:hover {
+	opacity: 0.85;
+}
+
+/* --- Star Rating --- */
+.nexus-star-rating {
+	display: flex;
+	gap: 4px;
+}
+
+.nexus-star {
+	min-width: 44px;
+	min-height: 44px;
+	font-size: 1.6em;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px;
+	line-height: 1;
+	color: var(--text-muted);
+	transition: color 0.1s, transform 0.1s;
+}
+
+.nexus-star:hover {
+	transform: scale(1.15);
+}
+
+.nexus-star-filled {
+	color: var(--interactive-accent);
+}
+
+/* --- Inputs --- */
+.nexus-pages-input,
+.nexus-takeaway-input,
+.nexus-value-input,
+.nexus-wizard-name-input,
+.nexus-wizard-unit-input {
+	flex: 1;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 0.95em;
+}
+
+.nexus-extended-notes {
+	width: 100%;
+	min-height: 80px;
+	padding: 8px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	font-size: 0.9em;
+	resize: vertical;
+}
+
+.nexus-notes-row {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+/* --- Submit --- */
+.nexus-submit-row {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.nexus-submit-btn {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 16px;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 1em;
+	cursor: pointer;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	transition: opacity 0.15s;
+}
+
+.nexus-submit-btn:hover {
+	opacity: 0.85;
+}
+
+/* --- Habit Wizard --- */
+.nexus-wizard-modal {
+	max-width: 520px;
+}
+
+.nexus-wizard-subtitle {
+	color: var(--text-muted);
+	margin: 0 0 16px 0;
+	font-size: 0.9em;
+}
+
+.nexus-template-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.nexus-template-btn {
+	min-height: 44px;
+	padding: 8px 16px;
+	border-radius: 8px;
+	font-size: 0.9em;
+	cursor: pointer;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-normal);
+	transition: background 0.15s;
+}
+
+.nexus-template-btn:hover {
+	background: var(--background-modifier-hover);
+}
+
+.nexus-type-option {
+	padding: 10px 14px;
+	border-radius: 8px;
+	margin-bottom: 8px;
+	cursor: pointer;
+	border: 2px solid transparent;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	transition: border-color 0.15s;
+}
+
+.nexus-type-option:hover {
+	background: var(--background-modifier-hover);
+}
+
+.nexus-type-selected {
+	border-color: var(--interactive-accent);
+	background: var(--background-secondary);
+}
+
+.nexus-type-desc {
+	color: var(--text-muted);
+	font-size: 0.85em;
+}
+
+.nexus-wizard-nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.nexus-wizard-back,
+.nexus-wizard-next {
+	min-height: 44px;
+	min-width: 44px;
+	padding: 8px 20px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 0.9em;
+}
+
+.nexus-wizard-next {
+	margin-left: auto;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+}
+
+.nexus-wizard-back {
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-normal);
+}
+
+.nexus-wizard-summary p {
+	margin: 4px 0;
+}
+
+/* --- Habit Picker --- */
+.nexus-habit-picker-item {
+	padding: 10px 14px;
+	border-radius: 8px;
+	margin-bottom: 6px;
+	cursor: pointer;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	transition: background 0.1s;
+}
+
+.nexus-habit-picker-item:hover {
+	background: var(--background-modifier-hover);
+}
+
+.nexus-habit-last-logged {
+	color: var(--text-muted);
+	font-size: 0.85em;
+}
+
+/* --- Timer Row Layout --- */
+.nexus-timer-row {
+	flex-wrap: wrap;
+}

@@ -1,0 +1,306 @@
+/* ============================
+   Nexus Rewards — Sidebar View
+   ============================ */
+
+.nexus-rewards-view {
+	padding: 12px;
+	font-family: var(--font-text);
+}
+
+/* --- Empty state --- */
+
+.nexus-rewards-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 200px;
+	text-align: center;
+	color: var(--text-muted);
+	font-size: var(--font-text-size);
+}
+
+/* --- Level display --- */
+
+.nexus-rewards-level {
+	text-align: center;
+	padding-bottom: 16px;
+	margin-bottom: 16px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.nexus-level-number {
+	font-size: 2.5em;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--text-normal);
+}
+
+.nexus-level-title {
+	font-size: 1em;
+	color: var(--text-muted);
+	margin-bottom: 12px;
+}
+
+/* --- Stats --- */
+
+.nexus-rewards-stats {
+	padding-bottom: 12px;
+	margin-bottom: 12px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.nexus-stat-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-height: 32px;
+	padding: 2px 0;
+}
+
+.nexus-stat-label {
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+.nexus-stat-value {
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+/* --- Section headers --- */
+
+.nexus-section-header {
+	margin: 12px 0 8px;
+	font-size: 0.75em;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--text-faint);
+}
+
+/* --- Progress bars --- */
+
+.nexus-progress-bar-wrap {
+	margin-bottom: 10px;
+}
+
+.nexus-progress-header {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.85em;
+	margin-bottom: 4px;
+}
+
+.nexus-text-muted {
+	color: var(--text-muted);
+}
+
+.nexus-progress-bar {
+	height: 8px;
+	border-radius: 4px;
+	background: var(--background-modifier-border);
+	overflow: hidden;
+}
+
+.nexus-progress-fill {
+	height: 100%;
+	border-radius: 4px;
+	background: var(--interactive-accent);
+	transition: width 0.4s ease;
+	min-width: 0;
+}
+
+.nexus-progress-label {
+	font-size: 0.8em;
+	color: var(--text-muted);
+	margin-top: 4px;
+	text-align: center;
+}
+
+/* --- Weekly progress section --- */
+
+.nexus-rewards-progress {
+	padding-bottom: 12px;
+	margin-bottom: 12px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* --- Milestones --- */
+
+.nexus-rewards-milestones {
+	padding-bottom: 12px;
+	margin-top: 4px;
+}
+
+.nexus-milestone {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 0;
+	min-height: 44px;
+}
+
+.nexus-milestone-emoji {
+	font-size: 1.4em;
+	flex-shrink: 0;
+	width: 28px;
+	text-align: center;
+}
+
+.nexus-milestone-info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.nexus-milestone-title {
+	font-size: 0.9em;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.nexus-milestone-desc {
+	font-size: 0.8em;
+	color: var(--text-muted);
+}
+
+.nexus-milestone.locked {
+	opacity: 0.45;
+}
+
+.nexus-milestone.locked .nexus-milestone-title {
+	color: var(--text-faint);
+}
+
+.nexus-milestone-divider {
+	border-top: 1px dashed var(--background-modifier-border);
+	margin: 8px 0;
+}
+
+.nexus-milestone-progress {
+	height: 4px;
+	border-radius: 2px;
+	background: var(--background-modifier-border);
+	overflow: hidden;
+	margin-top: 4px;
+	width: 100%;
+}
+
+.nexus-milestone-progress-fill {
+	height: 100%;
+	border-radius: 2px;
+	background: var(--text-faint);
+	transition: width 0.4s ease;
+}
+
+/* ============================
+   Confetti Overlay
+   ============================ */
+
+.nexus-confetti-overlay {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 10000;
+	overflow: hidden;
+}
+
+.nexus-confetti-particle {
+	position: absolute;
+	top: -20px;
+	left: var(--x, 50%);
+	width: var(--size, 10px);
+	height: var(--size, 10px);
+	background: var(--color, gold);
+	border-radius: 2px;
+	animation: nexus-confetti-fall var(--duration, 3s) var(--delay, 0s) ease-out forwards;
+}
+
+@keyframes nexus-confetti-fall {
+	0% {
+		transform: translateY(0) rotate(0deg);
+		opacity: 1;
+	}
+	80% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(100vh) rotate(var(--rotation, 720deg));
+		opacity: 0;
+	}
+}
+
+/* ============================
+   Celebration Banner
+   ============================ */
+
+.nexus-celebration-banner {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%) scale(0.5);
+	z-index: 10001;
+	pointer-events: none;
+	text-align: center;
+	padding: 24px 48px;
+	border-radius: 16px;
+	background: var(--background-primary);
+	border: 2px solid var(--interactive-accent);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+	animation: nexus-banner-pop 0.4s ease-out forwards;
+}
+
+.nexus-banner-title {
+	font-size: 1.6em;
+	font-weight: 700;
+	color: var(--text-normal);
+	margin-bottom: 4px;
+}
+
+.nexus-banner-subtitle {
+	font-size: 1em;
+	color: var(--text-muted);
+}
+
+@keyframes nexus-banner-pop {
+	0% {
+		transform: translate(-50%, -50%) scale(0.5);
+		opacity: 0;
+	}
+	100% {
+		transform: translate(-50%, -50%) scale(1);
+		opacity: 1;
+	}
+}
+
+.nexus-celebration-banner.nexus-banner-fade-out {
+	animation: nexus-banner-fade 0.5s ease-in forwards;
+}
+
+@keyframes nexus-banner-fade {
+	0% {
+		transform: translate(-50%, -50%) scale(1);
+		opacity: 1;
+	}
+	100% {
+		transform: translate(-50%, -50%) scale(1.05);
+		opacity: 0;
+	}
+}
+
+/* ============================
+   Mobile Responsiveness
+   ============================ */
+
+@media (max-width: 500px) {
+	.nexus-celebration-banner {
+		padding: 16px 24px;
+	}
+
+	.nexus-banner-title {
+		font-size: 1.3em;
+	}
+
+	.nexus-level-number {
+		font-size: 2em;
+	}
+}

@@ -1,0 +1,9 @@
+{
+	"id": "nexus-core",
+	"name": "Nexus Core",
+	"version": "0.1.0",
+	"minAppVersion": "0.15.0",
+	"description": "Capture, organize, and rediscover your thoughts. Foundation layer for the Nexus plugin suite.",
+	"author": "Nexus",
+	"isDesktopOnly": false
+}

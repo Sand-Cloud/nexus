@@ -1,0 +1,303 @@
+/* ===== Capture Modal ===== */
+
+.nexus-capture-modal {
+	max-width: 500px;
+}
+
+.nexus-capture-title-input {
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 10px;
+	margin-bottom: 8px;
+	font-family: var(--font-text);
+	font-size: var(--font-text-size);
+	font-weight: 500;
+	color: var(--text-normal);
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+}
+
+.nexus-capture-title-input:focus {
+	border-color: var(--interactive-accent);
+	outline: none;
+}
+
+.nexus-capture-title-input::placeholder {
+	color: var(--text-faint);
+	font-weight: 400;
+}
+
+.nexus-capture-textarea {
+	width: 100%;
+	min-height: 120px;
+	resize: vertical;
+	padding: 10px;
+	font-family: var(--font-text);
+	font-size: var(--font-text-size);
+	color: var(--text-normal);
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	line-height: 1.5;
+}
+
+.nexus-capture-textarea:focus {
+	border-color: var(--interactive-accent);
+	outline: none;
+}
+
+.nexus-capture-charcount {
+	display: block;
+	text-align: right;
+	font-size: 0.75em;
+	color: var(--text-faint);
+	margin-top: 4px;
+}
+
+.nexus-capture-btn-row {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 10px;
+}
+
+.nexus-capture-submit {
+	min-width: 80px;
+	min-height: 44px;
+	padding: 8px 20px;
+	font-size: var(--font-ui-medium);
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.nexus-capture-submit:hover {
+	opacity: 0.9;
+}
+
+/* ===== Inbox View ===== */
+
+.nexus-inbox-view {
+	padding: 10px;
+}
+
+.nexus-inbox-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 200px;
+	color: var(--text-muted);
+}
+
+.nexus-inbox-empty-sub {
+	font-size: 0.85em;
+	color: var(--text-faint);
+}
+
+.nexus-inbox-focus-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.nexus-inbox-counter {
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.nexus-inbox-time-estimate {
+	font-size: 0.8em;
+	color: var(--text-faint);
+}
+
+.nexus-inbox-list-header {
+	margin-bottom: 10px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+	font-size: 0.85em;
+}
+
+.nexus-inbox-item {
+	padding: 10px;
+	margin-bottom: 8px;
+	background: var(--background-secondary);
+	border-radius: 6px;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: border-color 0.15s;
+}
+
+.nexus-inbox-item:hover {
+	border-color: var(--background-modifier-border);
+}
+
+.nexus-inbox-item-title {
+	font-weight: 500;
+	color: var(--text-normal);
+	margin-bottom: 2px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.nexus-inbox-item-date {
+	font-size: 0.8em;
+	color: var(--text-faint);
+	margin-bottom: 8px;
+}
+
+.nexus-inbox-actions {
+	display: flex;
+	gap: 6px;
+}
+
+.nexus-inbox-btn {
+	min-height: 44px;
+	min-width: 44px;
+	padding: 6px 12px;
+	font-size: 0.85em;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-primary);
+	color: var(--text-normal);
+	cursor: pointer;
+}
+
+.nexus-inbox-btn:hover {
+	background: var(--background-modifier-hover);
+}
+
+.nexus-inbox-btn-promote {
+	color: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+}
+
+.nexus-inbox-btn-discard {
+	color: var(--text-faint);
+}
+
+/* ===== Promote Flow ===== */
+
+.nexus-promote-flow {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.nexus-promote-types {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 8px;
+	flex-wrap: wrap;
+}
+
+.nexus-promote-type-btn {
+	min-height: 44px;
+	min-width: 44px;
+	padding: 6px 12px;
+	font-size: 0.85em;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-primary);
+	color: var(--text-muted);
+	cursor: pointer;
+}
+
+.nexus-promote-type-btn.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.nexus-promote-subfolder-row {
+	margin-bottom: 6px;
+}
+
+.nexus-promote-subfolder-input {
+	width: 100%;
+	min-height: 44px;
+	padding: 6px 10px;
+	font-size: 0.85em;
+	color: var(--text-normal);
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+.nexus-promote-subfolder-input:focus {
+	border-color: var(--interactive-accent);
+	outline: none;
+}
+
+.nexus-promote-subfolder-input::placeholder {
+	color: var(--text-faint);
+}
+
+.nexus-promote-title-row {
+	display: flex;
+	gap: 6px;
+}
+
+.nexus-promote-title-input {
+	flex: 1;
+	min-height: 44px;
+	padding: 6px 10px;
+	font-size: var(--font-ui-medium);
+	color: var(--text-normal);
+	background: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+.nexus-promote-title-input:focus {
+	border-color: var(--interactive-accent);
+	outline: none;
+}
+
+.nexus-promote-confirm {
+	min-height: 44px;
+	min-width: 44px;
+	padding: 6px 14px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+/* ===== Privacy Banner ===== */
+
+.nexus-private-banner {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px;
+	background: var(--background-modifier-error);
+	color: var(--text-on-accent);
+	font-size: 0.85em;
+	font-weight: 500;
+	opacity: 0.9;
+}
+
+.nexus-private-banner-icon {
+	font-size: 1em;
+}
+
+/* ===== Random Note Dice Spin ===== */
+
+@keyframes nexus-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+.nexus-dice-spin {
+	animation: nexus-spin 0.3s ease-in-out;
+}

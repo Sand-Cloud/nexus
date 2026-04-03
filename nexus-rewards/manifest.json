@@ -1,0 +1,9 @@
+{
+	"id": "nexus-rewards",
+	"name": "Nexus Rewards",
+	"version": "0.1.0",
+	"minAppVersion": "0.15.0",
+	"description": "Visual reward loop for the Nexus suite — levels, progress bars, confetti celebrations, and invisible milestones.",
+	"author": "Nexus",
+	"isDesktopOnly": false
+}
